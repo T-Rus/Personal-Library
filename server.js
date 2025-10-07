@@ -8,6 +8,8 @@ require('dotenv').config();
 const apiRoutes         = require('./routes/api.js');
 const fccTestingRoutes  = require('./routes/fcctesting.js');
 const runner            = require('./test-runner');
+const myDB              = require('./connection.js');
+const MyModel           = require('./models/Books.js');
 
 const app = express();
 
@@ -27,8 +29,11 @@ app.route('/')
 //For FCC testing purposes
 fccTestingRoutes(app);
 
+//Connecting to the Database
+myDB();
+
 //Routing for API 
-apiRoutes(app);  
+apiRoutes(app, MyModel);  
     
 //404 Not Found Middleware
 app.use(function(req, res, next) {
